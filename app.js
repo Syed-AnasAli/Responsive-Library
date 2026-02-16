@@ -1,25 +1,24 @@
-let width = window.innerWidth;
-let height = window.innerHeight;
+const res = document.querySelector(".res");
 
-let reqWidth = res.getAttribute("data-width");
-let minSize = res.getAttribute("data-min");
+let bWidth = 1920;
+let bHeight = 1080;
 
-reqWidth == null ? (reqWidth = 10000) : null;
+const baseWidth = res.offsetWidth;
+const baseHeight = res.offsetHeight;
 
-const el = document.querySelector(".res");
+function updateSize() {
+  let width = window.innerWidth;
+  let height = window.innerHeight;
 
-let elWidth = el.offsetWidth;
-let elHeight = el.offsetHeight;
+  let scaleW = width / bWidth;
+  let scaleH = height / bHeight;
 
-let vw = (elWidth / width) * 100;
-let vh = (elHeight / height) * 100;
-let aspect_ratio = elWidth / elHeight;
+  let fWidth = baseWidth * scaleW;
+  let fHeight = baseHeight * scaleH;
 
-window.addEventListener("resize", () => {
-  console.log("Screen changed!");
-});
-
-if (width < reqWidth) {
-  res.style.width = `clamp(${elWidth}px, ${vw}vw, ${elWidth}px)`;
-  res.style.aspectRatio = aspect_ratio;
+  res.style.width = fWidth + "px";
+  res.style.height = fHeight + "px";
 }
+
+updateSize();
+window.addEventListener("resize", updateSize);
