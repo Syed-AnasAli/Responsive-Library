@@ -1,0 +1,14 @@
+:root {
+  --varA: 0px;
+  --varB: 0px;
+  --varC: 0px;
+  --varD: 0px;
+  --varE: 0px;
+  --varF: 0px;
+}
+
+.res {
+}
+
+@media (min-width: var(--varA)) {
+}
